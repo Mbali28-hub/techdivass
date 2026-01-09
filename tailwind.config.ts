@@ -57,28 +57,41 @@ export default {
           border: "hsl(var(--sidebar-border))",
           ring: "hsl(var(--sidebar-ring))",
         },
+        sentiment: {
+          positive: "hsl(var(--sentiment-positive))",
+          "positive-foreground": "hsl(var(--sentiment-positive-foreground))",
+          "positive-bg": "hsl(var(--sentiment-positive-bg))",
+          negative: "hsl(var(--sentiment-negative))",
+          "negative-foreground": "hsl(var(--sentiment-negative-foreground))",
+          "negative-bg": "hsl(var(--sentiment-negative-bg))",
+          neutral: "hsl(var(--sentiment-neutral))",
+          "neutral-foreground": "hsl(var(--sentiment-neutral-foreground))",
+          "neutral-bg": "hsl(var(--sentiment-neutral-bg))",
+        },
+        chart: {
+          positive: "hsl(var(--chart-positive))",
+          negative: "hsl(var(--chart-negative))",
+          neutral: "hsl(var(--chart-neutral))",
+          grid: "hsl(var(--chart-grid))",
+        },
       },
       borderRadius: {
         lg: "var(--radius)",
         md: "calc(var(--radius) - 2px)",
         sm: "calc(var(--radius) - 4px)",
       },
+      fontFamily: {
+        sans: ['Inter', 'system-ui', 'sans-serif'],
+        mono: ['JetBrains Mono', 'monospace'],
+      },
       keyframes: {
         "accordion-down": {
-          from: {
-            height: "0",
-          },
-          to: {
-            height: "var(--radix-accordion-content-height)",
-          },
+          from: { height: "0" },
+          to: { height: "var(--radix-accordion-content-height)" },
         },
         "accordion-up": {
-          from: {
-            height: "var(--radix-accordion-content-height)",
-          },
-          to: {
-            height: "0",
-          },
+          from: { height: "var(--radix-accordion-content-height)" },
+          to: { height: "0" },
         },
       },
       animation: {
