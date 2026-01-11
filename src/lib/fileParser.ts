@@ -92,21 +92,24 @@ export async function parseJSON(content: string): Promise<ParseResult> {
 }
 
 /**
- * Parse PDF file and extract text content
+ * Parse PDF file using browser-based extraction
+ * Uses pdf.js via CDN to avoid build issues
  */
 export async function parsePDF(file: File): Promise<ParseResult> {
   try {
-    const pdfjsLib = await import('pdfjs-dist');
+    // Dynamically load pdf.js from CDN
+    const pdfjsLib = await loadPdfJs();
     
-    // Set worker source
-    pdfjsLib.GlobalWorkerOptions.workerSrc = `https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.0.379/pdf.worker.min.js`;
+    if (!pdfjsLib) {
+      return { texts: [], error: 'Failed to load PDF parser. Please try again.' };
+    }
     
     const arrayBuffer = await file.arrayBuffer();
     const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
     
     const texts: string[] = [];
     
-    for (let i = 1; i <= pdf.numPages; i++) {
+    for (let i = 1; i <= Math.min(pdf.numPages, 50); i++) {
       const page = await pdf.getPage(i);
       const textContent = await page.getTextContent();
       const pageText = textContent.items
@@ -130,9 +133,52 @@ export async function parsePDF(file: File): Promise<ParseResult> {
     console.error('PDF parsing error:', error);
     return { 
       texts: [], 
-      error: error instanceof Error ? error.message : 'Failed to parse PDF file' 
+      error: error instanceof Error ? error.message : 'Failed to parse PDF file. The file may be corrupted or password protected.' 
     };
   }
+}
+
+/**
+ * Dynamically load pdf.js from CDN
+ */
+let pdfJsPromise: Promise<any> | null = null;
+
+async function loadPdfJs(): Promise<any> {
+  // Return cached promise if already loading/loaded
+  if (pdfJsPromise) {
+    return pdfJsPromise;
+  }
+  
+  // Check if already loaded
+  if ((window as any).pdfjsLib) {
+    return (window as any).pdfjsLib;
+  }
+  
+  pdfJsPromise = new Promise((resolve, reject) => {
+    const script = document.createElement('script');
+    script.src = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+    script.async = true;
+    
+    script.onload = () => {
+      const pdfjsLib = (window as any).pdfjsLib;
+      if (pdfjsLib) {
+        pdfjsLib.GlobalWorkerOptions.workerSrc = 
+          'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+        resolve(pdfjsLib);
+      } else {
+        reject(new Error('pdf.js failed to initialize'));
+      }
+    };
+    
+    script.onerror = () => {
+      pdfJsPromise = null;
+      reject(new Error('Failed to load pdf.js library'));
+    };
+    
+    document.head.appendChild(script);
+  });
+  
+  return pdfJsPromise;
 }
 
 /**
