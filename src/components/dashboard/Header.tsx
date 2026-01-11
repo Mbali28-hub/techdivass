@@ -1,4 +1,5 @@
 import { Brain, Sparkles } from 'lucide-react';
+import { ThemeToggle } from './ThemeToggle';
 
 export function Header() {
   return (
@@ -23,9 +24,10 @@ export function Header() {
           
           <div className="flex items-center gap-4">
             <div className="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-full bg-muted/50 border border-border/50">
-              <div className="w-2 h-2 rounded-full bg-sentiment-positive animate-pulse" />
+              <div className="w-2 h-2 rounded-full bg-[hsl(var(--sentiment-positive))] animate-pulse" />
               <span className="text-xs text-muted-foreground">Ready to analyze</span>
             </div>
+            <ThemeToggle />
           </div>
         </div>
       </div>
