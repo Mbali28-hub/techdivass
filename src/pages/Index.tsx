@@ -5,9 +5,10 @@ import { SentimentChart } from '@/components/dashboard/SentimentChart';
 import { ConfidenceChart } from '@/components/dashboard/ConfidenceChart';
 import { ResultsTable } from '@/components/dashboard/ResultsTable';
 import { useSentimentAnalysis } from '@/hooks/useSentimentAnalysis';
+import type { UserReview } from '@/types/sentiment';
 
 const Index = () => {
-  const { results, isAnalyzing, stats, analyzeTexts, exportResults } = useSentimentAnalysis();
+  const { results, isAnalyzing, stats, analyzeTexts, exportResults, addReview } = useSentimentAnalysis();
 
   return (
     <div className="min-h-screen bg-background">
@@ -17,7 +18,7 @@ const Index = () => {
         {/* Hero Section */}
         <section className="text-center py-6 sm:py-8 animate-fade-in">
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-3 sm:mb-4">
-            <span className="gradient-text">AI-Powered</span> Sentiment Analysis
+            <span className="gradient-text">Sentiment Senses</span> - AI Analysis
           </h2>
           <p className="text-muted-foreground max-w-2xl mx-auto text-sm sm:text-base">
             Analyze customer reviews, social media posts, and text data with advanced NLP. 
@@ -39,9 +40,9 @@ const Index = () => {
           </div>
 
           {/* Right Column */}
-          <div className="space-y-6 animate-slide-up" style={{ animationDelay: '0.3s' }}>
+          <div className="space-y-4 animate-slide-up" style={{ animationDelay: '0.3s' }}>
             <ConfidenceChart results={results} />
-            <ResultsTable results={results} onExport={exportResults} />
+            <ResultsTable results={results} onExport={exportResults} onReview={addReview} />
           </div>
         </div>
 
