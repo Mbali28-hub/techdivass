@@ -40,7 +40,7 @@ const Index = () => {
           </div>
 
           {/* Right Column */}
-          <div className="space-y-4 animate-slide-up" style={{ animationDelay: '0.3s' }}>
+          <div className="space-y-2 animate-slide-up" style={{ animationDelay: '0.3s' }}>
             <ConfidenceChart results={results} />
             <ResultsTable results={results} onExport={exportResults} onReview={addReview} />
           </div>
