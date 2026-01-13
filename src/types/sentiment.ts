@@ -1,5 +1,11 @@
 export type SentimentType = 'positive' | 'negative' | 'neutral';
 
+export interface UserReview {
+  rating: 1 | 2 | 3 | 4 | 5;
+  comment?: string;
+  timestamp: Date;
+}
+
 export interface SentimentResult {
   id: string;
   text: string;
@@ -8,6 +14,7 @@ export interface SentimentResult {
   keywords: string[];
   explanation: string;
   timestamp: Date;
+  userReview?: UserReview;
 }
 
 export interface SentimentStats {

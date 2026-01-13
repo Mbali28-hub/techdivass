@@ -1,5 +1,5 @@
 import { useState, useCallback, useMemo } from 'react';
-import type { SentimentResult, SentimentStats, AnalysisState, SentimentType } from '@/types/sentiment';
+import type { SentimentResult, SentimentStats, AnalysisState, SentimentType, UserReview } from '@/types/sentiment';
 import { toast } from '@/hooks/use-toast';
 
 // Configuration for batching and error handling
@@ -376,6 +376,21 @@ export function useSentimentAnalysis() {
     });
   }, []);
 
+  const addReview = useCallback((resultId: string, review: Omit<UserReview, 'timestamp'>) => {
+    setState(prev => ({
+      ...prev,
+      results: prev.results.map(r => 
+        r.id === resultId 
+          ? { ...r, userReview: { ...review, timestamp: new Date() } }
+          : r
+      ),
+    }));
+    toast({
+      title: 'Review Added',
+      description: `Your ${review.rating}-star review has been saved.`,
+    });
+  }, []);
+
   return {
     ...state,
     stats,
@@ -383,5 +398,6 @@ export function useSentimentAnalysis() {
     analyzeTexts,
     exportResults,
     clearResults,
+    addReview,
   };
 }

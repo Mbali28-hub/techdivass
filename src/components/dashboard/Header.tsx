@@ -16,7 +16,7 @@ export function Header() {
             <div>
               <h1 className="text-xl font-semibold tracking-tight">
                 <span className="gradient-text">Sentiment</span>
-                <span className="text-foreground"> Analyzer</span>
+                <span className="text-foreground"> Senses</span>
               </h1>
               <p className="text-xs text-muted-foreground">AI-Powered Text Analysis</p>
             </div>
