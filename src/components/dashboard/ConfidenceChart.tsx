@@ -23,43 +23,43 @@ export function ConfidenceChart({ results }: ConfidenceChartProps) {
 
   if (results.length === 0) {
     return (
-      <Card className="glass-card h-full">
-        <CardHeader className="pb-3">
-          <CardTitle className="flex items-center gap-2 text-lg">
-            <BarChart3 className="w-5 h-5 text-primary" />
+      <Card className="glass-card">
+        <CardHeader className="py-2 sm:py-3">
+          <CardTitle className="flex items-center gap-2 text-base sm:text-lg">
+            <BarChart3 className="w-4 h-4 sm:w-5 sm:h-5 text-primary" />
             Confidence Scores
           </CardTitle>
         </CardHeader>
-        <CardContent className="flex items-center justify-center h-[250px]">
-          <p className="text-muted-foreground text-sm">No data to display</p>
+        <CardContent className="flex items-center justify-center h-[120px] sm:h-[140px]">
+          <p className="text-muted-foreground text-xs sm:text-sm">No data to display</p>
         </CardContent>
       </Card>
     );
   }
 
   return (
-    <Card className="glass-card h-full">
-      <CardHeader className="pb-3">
-        <CardTitle className="flex items-center gap-2 text-lg">
-          <BarChart3 className="w-5 h-5 text-primary" />
+    <Card className="glass-card">
+      <CardHeader className="py-2 sm:py-3">
+        <CardTitle className="flex items-center gap-2 text-base sm:text-lg">
+          <BarChart3 className="w-4 h-4 sm:w-5 sm:h-5 text-primary" />
           Confidence Scores
         </CardTitle>
       </CardHeader>
-      <CardContent>
-        <ResponsiveContainer width="100%" height={250}>
-          <BarChart data={data} layout="vertical" margin={{ left: 10 }}>
+      <CardContent className="py-2">
+        <ResponsiveContainer width="100%" height={Math.min(data.length * 28, 140)}>
+          <BarChart data={data} layout="vertical" margin={{ left: 5, right: 5 }}>
             <XAxis 
               type="number" 
               domain={[0, 100]}
-              tick={{ fill: 'hsl(var(--muted-foreground))', fontSize: 12 }}
+              tick={{ fill: 'hsl(var(--muted-foreground))', fontSize: 10 }}
               axisLine={{ stroke: 'hsl(var(--border))' }}
             />
             <YAxis 
               type="category" 
               dataKey="name" 
-              tick={{ fill: 'hsl(var(--muted-foreground))', fontSize: 12 }}
+              tick={{ fill: 'hsl(var(--muted-foreground))', fontSize: 10 }}
               axisLine={{ stroke: 'hsl(var(--border))' }}
-              width={40}
+              width={30}
             />
             <Tooltip
               contentStyle={{

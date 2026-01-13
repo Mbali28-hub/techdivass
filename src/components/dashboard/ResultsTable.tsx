@@ -57,17 +57,17 @@ export function ResultsTable({ results, onExport, onReview }: ResultsTableProps)
   if (results.length === 0) {
     return (
       <Card className="glass-card">
-        <CardHeader className="pb-3">
-          <CardTitle className="flex items-center gap-2 text-lg">
-            <MessageSquare className="w-5 h-5 text-primary" />
+        <CardHeader className="py-2 sm:py-3">
+          <CardTitle className="flex items-center gap-2 text-base sm:text-lg">
+            <MessageSquare className="w-4 h-4 sm:w-5 sm:h-5 text-primary" />
             Analysis Results
           </CardTitle>
         </CardHeader>
-        <CardContent className="flex flex-col items-center justify-center py-12">
-          <div className="w-16 h-16 rounded-full bg-muted/50 flex items-center justify-center mb-4">
-            <MessageSquare className="w-8 h-8 text-muted-foreground" />
+        <CardContent className="flex flex-col items-center justify-center py-6 sm:py-8">
+          <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-muted/50 flex items-center justify-center mb-3">
+            <MessageSquare className="w-6 h-6 sm:w-7 sm:h-7 text-muted-foreground" />
           </div>
-          <p className="text-muted-foreground text-sm">No results yet. Enter some text to analyze.</p>
+          <p className="text-muted-foreground text-xs sm:text-sm">No results yet. Enter some text to analyze.</p>
         </CardContent>
       </Card>
     );
@@ -75,18 +75,18 @@ export function ResultsTable({ results, onExport, onReview }: ResultsTableProps)
 
   return (
     <Card className="glass-card">
-      <CardHeader className="pb-2">
+      <CardHeader className="py-2 sm:py-3">
         <div className="flex items-center justify-between">
-          <CardTitle className="flex items-center gap-2 text-lg">
-            <MessageSquare className="w-5 h-5 text-primary" />
+          <CardTitle className="flex items-center gap-2 text-base sm:text-lg">
+            <MessageSquare className="w-4 h-4 sm:w-5 sm:h-5 text-primary" />
             Analysis Results
-            <Badge variant="secondary" className="ml-2">{results.length}</Badge>
+            <Badge variant="secondary" className="ml-1 sm:ml-2 text-xs">{results.length}</Badge>
           </CardTitle>
           
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button variant="outline" size="sm">
-                <Download className="w-4 h-4 mr-2" />
+              <Button variant="outline" size="sm" className="h-7 sm:h-8 text-xs sm:text-sm">
+                <Download className="w-3 h-3 sm:w-4 sm:h-4 mr-1 sm:mr-2" />
                 Export
               </Button>
             </DropdownMenuTrigger>
@@ -101,7 +101,7 @@ export function ResultsTable({ results, onExport, onReview }: ResultsTableProps)
           </DropdownMenu>
         </div>
       </CardHeader>
-      <CardContent className="pt-2">
+      <CardContent className="py-2">
         <div className="overflow-x-auto">
           <Table>
             <TableHeader>
