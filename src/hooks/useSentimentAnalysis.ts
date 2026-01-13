@@ -41,6 +41,34 @@ function validateInput(text: string): { valid: boolean; error?: string } {
     return { valid: false, error: 'Invalid content detected' };
   }
   
+  // Check for numbers-only input
+  if (/^[\d\s.,\-+]+$/.test(trimmed)) {
+    return { valid: false, error: "Can't process this prompt, try again" };
+  }
+  
+  // Check for gibberish - text with very few vowels relative to consonants
+  // or random character sequences without real words
+  const letters = trimmed.replace(/[^a-zA-Z]/g, '').toLowerCase();
+  if (letters.length > 0) {
+    const vowels = (letters.match(/[aeiou]/g) || []).length;
+    const vowelRatio = vowels / letters.length;
+    
+    // Normal English text has ~38-40% vowels, gibberish typically has much less
+    if (vowelRatio < 0.15 && letters.length >= 5) {
+      return { valid: false, error: "Can't process this prompt, try again" };
+    }
+    
+    // Check for repeating character patterns (like "asdfasdf" or "qwerty")
+    if (/(.)\1{4,}/.test(trimmed) || /(.{2,})\1{3,}/.test(trimmed)) {
+      return { valid: false, error: "Can't process this prompt, try again" };
+    }
+  }
+  
+  // Check if input has no letters at all (just symbols/punctuation)
+  if (!/[a-zA-Z]/.test(trimmed)) {
+    return { valid: false, error: "Can't process this prompt, try again" };
+  }
+  
   return { valid: true };
 }
 
