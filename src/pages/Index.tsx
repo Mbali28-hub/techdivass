@@ -8,7 +8,7 @@ import { useSentimentAnalysis } from '@/hooks/useSentimentAnalysis';
 import type { UserReview } from '@/types/sentiment';
 
 const Index = () => {
-  const { results, isAnalyzing, stats, analyzeTexts, exportResults, addReview } = useSentimentAnalysis();
+  const { results, isAnalyzing, stats, analyzeTexts, exportResults, addReview, clearResults } = useSentimentAnalysis();
 
   return (
     <div className="min-h-screen bg-background">
@@ -35,7 +35,7 @@ const Index = () => {
         <div className="grid lg:grid-cols-2 gap-6">
           {/* Left Column */}
           <div className="space-y-6 animate-slide-up" style={{ animationDelay: '0.2s' }}>
-            <TextInput onAnalyze={analyzeTexts} isAnalyzing={isAnalyzing} />
+            <TextInput onAnalyze={analyzeTexts} isAnalyzing={isAnalyzing} onClear={clearResults} />
             <SentimentChart stats={stats} />
           </div>
 

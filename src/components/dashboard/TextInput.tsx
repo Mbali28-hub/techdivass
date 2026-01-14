@@ -1,5 +1,5 @@
 import { useState, useCallback } from 'react';
-import { Upload, FileText, Send, Loader2, FileJson, FileSpreadsheet, AlertCircle } from 'lucide-react';
+import { Upload, FileText, Send, Loader2, FileJson, FileSpreadsheet, AlertCircle, RotateCcw } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -10,16 +10,27 @@ import { toast } from '@/hooks/use-toast';
 interface TextInputProps {
   onAnalyze: (texts: string[]) => void;
   isAnalyzing: boolean;
+  onClear?: () => void;
 }
 
 const SUPPORTED_EXTENSIONS = ['.txt', '.csv', '.json', '.pdf'];
 const SUPPORTED_TYPES = ['text/plain', 'text/csv', 'application/json', 'application/pdf'];
 
-export function TextInput({ onAnalyze, isAnalyzing }: TextInputProps) {
+export function TextInput({ onAnalyze, isAnalyzing, onClear }: TextInputProps) {
   const [text, setText] = useState('');
   const [isDragging, setIsDragging] = useState(false);
   const [isProcessingFile, setIsProcessingFile] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  const handleClear = () => {
+    setText('');
+    setError(null);
+    onClear?.();
+    toast({
+      title: 'Cleared',
+      description: 'Text field and results have been cleared.',
+    });
+  };
 
   const validateText = (input: string): { valid: boolean; error?: string } => {
     const trimmed = input.trim();
@@ -163,9 +174,21 @@ export function TextInput({ onAnalyze, isAnalyzing }: TextInputProps) {
   return (
     <Card className="glass-card">
       <CardHeader className="pb-3">
-        <CardTitle className="flex items-center gap-2 text-lg">
-          <FileText className="w-5 h-5 text-primary" />
-          Input Text
+        <CardTitle className="flex items-center justify-between">
+          <div className="flex items-center gap-2 text-lg">
+            <FileText className="w-5 h-5 text-primary" />
+            Input Text
+          </div>
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={handleClear}
+            disabled={!text.trim() && !isAnalyzing}
+            className="h-8 px-2 text-muted-foreground hover:text-foreground"
+            title="Clear text and results"
+          >
+            <RotateCcw className="w-4 h-4" />
+          </Button>
         </CardTitle>
       </CardHeader>
       <CardContent className="space-y-4">
